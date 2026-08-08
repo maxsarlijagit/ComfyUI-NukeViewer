@@ -170,7 +170,7 @@ EXR files open in the viewer with all their layers. Decoding happens entirely
 in the browser: the backend only enumerates files, and the bytes are served
 by ComfyUI's own `/view` route, which does not filter by extension.
 
-**To open one:** the **EXR** button in the gallery. It lists the `.exr` files
+**To open one:** cycle the gallery's source button to **EXR**. It lists the `.exr` files
 in your `input/` and `output/` directories along with each file's size — an
 AOV render runs to hundreds of megabytes and it's worth knowing before you
 wait.
@@ -645,7 +645,7 @@ py313). Nothing is installed for you; run your own ruff if you want it.
 
 ## Backend
 
-Five routes registered inside ComfyUI's own server:
+Seven routes registered inside ComfyUI's own server:
 
 | Route | Method | Purpose |
 |---|---|---|
@@ -654,6 +654,8 @@ Five routes registered inside ComfyUI's own server:
 | `/nukeviewer/history` | DELETE | Clear |
 | `/nukeviewer/meta` | GET | Read a PNG's metadata |
 | `/nukeviewer/exr/list` | GET | Enumerate `.exr` files in `input/` and `output/` |
+| `/nukeviewer/video/list` | GET | Enumerate playable files — containers and animated stills |
+| `/nukeviewer/image/list` | GET | Enumerate stills on disk, so imported files are reachable |
 
 Registration happens at import time, wrapped in an `except` that only prints.
 If the backend fails, the frontend still works: you lose persistence,

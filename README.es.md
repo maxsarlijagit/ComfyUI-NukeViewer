@@ -175,7 +175,7 @@ Los EXR se abren en el viewer con todas sus capas. La decodificación pasa
 entera en el navegador: el backend solo enumera los archivos, y los bytes los
 sirve el `/view` de ComfyUI, que no filtra por extensión.
 
-**Para abrirlos:** botón **EXR** en la galería. Lista los `.exr` de tus
+**Para abrirlos:** ciclá el botón de fuente de la galería hasta **EXR**. Lista los `.exr` de tus
 directorios `input/` y `output/`, con el tamaño de cada archivo — un render
 con AOVs pesa cientos de megas y conviene saberlo antes de esperar.
 
@@ -641,7 +641,7 @@ py313). No hay dependencia instalada; corré tu propio ruff si querés.
 
 ## Backend
 
-Cinco rutas registradas dentro del propio servidor de ComfyUI:
+Siete rutas registradas dentro del propio servidor de ComfyUI:
 
 | Ruta | Método | Para qué |
 |---|---|---|
@@ -650,6 +650,8 @@ Cinco rutas registradas dentro del propio servidor de ComfyUI:
 | `/nukeviewer/history` | DELETE | Vaciar |
 | `/nukeviewer/meta` | GET | Leer metadata de un PNG |
 | `/nukeviewer/exr/list` | GET | Enumerar los `.exr` de `input/` y `output/` |
+| `/nukeviewer/video/list` | GET | Enumerar archivos reproducibles — contenedores y animados |
+| `/nukeviewer/image/list` | GET | Enumerar imágenes en disco, para alcanzar lo importado |
 
 El registro ocurre al importar, envuelto en un `except` que solo imprime. Si
 el backend falla, el frontend igual anda: perdés persistencia, metadata y
