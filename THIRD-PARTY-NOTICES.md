@@ -1,5 +1,10 @@
 # Third-party notices
 
+`LICENSE` is kept as the bare MIT text with nothing appended, because
+GitHub's licence detection is exact-match: a single extra paragraph there
+turns the repository's licence into "NOASSERTION" and the badge disappears.
+The pointer to the bundled code lives here instead.
+
 ComfyUI-NukeViewer is MIT licensed (see `LICENSE`). It redistributes the
 third-party source below under `web/vendor/exr/`. All four licenses are
 compatible with MIT and require their notices to travel with the source, which
