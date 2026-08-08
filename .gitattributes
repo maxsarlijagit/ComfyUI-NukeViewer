@@ -1,0 +1,16 @@
+# LF in the repository, on every platform.
+#
+# This matters more than usual here: web/vendor/exr/README.md records md5
+# hashes of the upstream three.js files so a future update can be verified
+# against them. Letting Git rewrite line endings on checkout would change
+# those bytes and quietly invalidate every one of those hashes.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.exr binary
+*.mp4 binary
+*.webm binary

@@ -1,0 +1,11 @@
+# Matches the existing style of nv_server.py / __init__.py:
+# 4-space indent, ~79-char lines, double quotes.
+line-length = 79
+target-version = "py313"
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[format]
+quote-style = "double"
+indent-style = "space"

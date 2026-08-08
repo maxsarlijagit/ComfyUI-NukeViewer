@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![ComfyUI](https://img.shields.io/badge/ComfyUI-custom%20node-6E44FF)
-![Version](https://img.shields.io/badge/version-0.1.0--beta-orange)
+![Version](https://img.shields.io/badge/version-0.2.0--beta-orange)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![EXR](https://img.shields.io/badge/EXR-layers%20%26%20AOVs-e8a13a)
 ![Frontend](https://img.shields.io/badge/frontend-vanilla%20JS-f7df1e)
@@ -10,7 +10,7 @@
 **[Español](README.es.md)** · **[Quick guide / guía rápida](GUIDE.md)** ·
 **[Issues](https://github.com/maxsarlijagit/ComfyUI-NukeViewer/issues)**
 
-> **Beta 0.1.0.** Tested against ComfyUI 0.30.2 with
+> **Beta 0.2.0.** Tested against ComfyUI 0.30.2 with
 > `comfyui-frontend-package` 1.42.15. No minimum version is claimed because
 > nothing older has been tested. Bugs and requests:
 > [issues](https://github.com/maxsarlijagit/ComfyUI-NukeViewer/issues).
@@ -93,7 +93,7 @@ Then **restart ComfyUI completely** and **hard-refresh the browser
 To confirm it loaded, open the console (F12):
 
 ```
-[NukeViewer 0.1.0-beta] ` toggle · V connect · X diff · Z 1:1 · ? help  [en]
+[NukeViewer 0.2.0-beta] ` toggle · V connect · X diff · Z 1:1 · ? help  [en]
 ```
 
 And in ComfyUI's startup log:

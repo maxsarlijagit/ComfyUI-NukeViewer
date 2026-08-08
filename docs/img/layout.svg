@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 580" width="940" height="580" role="img" aria-label="NukeViewer panel layout">
+  <rect x="0" y="0" width="940" height="580" fill="#151515"/>
+
+  <!-- ComfyUI graph area -->
+  <rect x="14" y="14" width="286" height="552" rx="6" fill="#1d1d1d" stroke="#2a2a2a"/>
+  <text x="157" y="292" fill="#4a4a4a" font-family="ui-monospace,Consolas,monospace" font-size="13" text-anchor="middle">ComfyUI graph</text>
+  <text x="157" y="312" fill="#3a3a3a" font-family="ui-monospace,Consolas,monospace" font-size="10.5" text-anchor="middle">the canvas gives up this width</text>
+  <text x="157" y="327" fill="#3a3a3a" font-family="ui-monospace,Consolas,monospace" font-size="10.5" text-anchor="middle">instead of being covered</text>
+
+  <!-- panel -->
+  <rect x="312" y="14" width="614" height="552" rx="6" fill="#191919" stroke="#333"/>
+
+  <!-- top bar -->
+  <rect x="313" y="15" width="612" height="42" fill="#111"/>
+  <rect x="325" y="26" width="19" height="20" rx="3" fill="#e8a13a"/>
+  <text x="334.5" y="40" fill="#111" font-family="ui-monospace,Consolas,monospace" font-size="10" text-anchor="middle">M</text>
+  <rect x="348" y="26" width="19" height="20" rx="3" fill="#343434"/>
+  <rect x="371" y="26" width="19" height="20" rx="3" fill="#343434"/>
+  <rect x="394" y="26" width="19" height="20" rx="3" fill="#242424"/>
+  <text x="428" y="40" fill="#8a8a8a" font-family="ui-monospace,Consolas,monospace" font-size="10.5">buffer 3 · #47 · 1024×1024</text>
+  <rect x="628" y="26" width="52" height="20" rx="3" fill="#2f4a2f"/>
+  <text x="654" y="40" fill="#9fd39f" font-family="ui-monospace,Consolas,monospace" font-size="10" text-anchor="middle">Connect</text>
+  <rect x="688" y="26" width="34" height="20" rx="3" fill="#242424"/>
+  <text x="705" y="40" fill="#aaa" font-family="ui-monospace,Consolas,monospace" font-size="10" text-anchor="middle">Wipe</text>
+  <rect x="726" y="26" width="30" height="20" rx="3" fill="#8f4ad6"/>
+  <text x="741" y="40" fill="#fff" font-family="ui-monospace,Consolas,monospace" font-size="10" text-anchor="middle">Diff</text>
+  <rect x="760" y="26" width="22" height="20" rx="3" fill="#242424"/>
+  <text x="771" y="40" fill="#aaa" font-family="ui-monospace,Consolas,monospace" font-size="10" text-anchor="middle">B</text>
+  <rect x="800" y="26" width="40" height="20" rx="3" fill="#2f4a2f"/>
+  <text x="820" y="40" fill="#9fd39f" font-family="ui-monospace,Consolas,monospace" font-size="10" text-anchor="middle">Guide</text>
+  <rect x="844" y="26" width="20" height="20" rx="3" fill="#242424"/>
+  <rect x="868" y="26" width="20" height="20" rx="3" fill="#242424"/>
+  <rect x="892" y="26" width="20" height="20" rx="3" fill="#242424"/>
+
+  <!-- stage -->
+  <rect x="313" y="57" width="440" height="330" fill="#1a1a1a"/>
+  <rect x="368" y="86" width="330" height="272" fill="#242424" stroke="#2e2e2e"/>
+  <line x1="533" y1="86" x2="533" y2="358" stroke="#fff" stroke-width="1.4" opacity="0.85"/>
+  <text x="450" y="228" fill="#4f4f4f" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">A</text>
+  <text x="616" y="228" fill="#4f4f4f" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">B</text>
+  <rect x="322" y="334" width="118" height="44" rx="4" fill="#000000cc" stroke="#2c2c2c"/>
+  <rect x="329" y="343" width="9" height="9" fill="#7a6a55" stroke="#444"/>
+  <text x="344" y="351" fill="#ddd" font-family="ui-monospace,Consolas,monospace" font-size="9">#8a7a63</text>
+  <text x="329" y="364" fill="#5a5a5a" font-family="ui-monospace,Consolas,monospace" font-size="9">rgba 138 122 99 255</text>
+  <text x="329" y="374" fill="#5a5a5a" font-family="ui-monospace,Consolas,monospace" font-size="9">xy 612, 344</text>
+  <rect x="632" y="352" width="112" height="26" rx="4" fill="#000000cc" stroke="#2c2c2c"/>
+  <text x="688" y="369" fill="#b98fd6" font-family="ui-monospace,Consolas,monospace" font-size="9.5" text-anchor="middle">EV +1.5 · AgX ~ · sat 1.2</text>
+
+  <!-- gallery -->
+  <rect x="753" y="57" width="172" height="330" fill="#141414" stroke="#262626"/>
+  <text x="839" y="76" fill="#4a4a4a" font-family="ui-monospace,Consolas,monospace" font-size="9.5" text-anchor="middle" letter-spacing="1">HIST · IMG · EXR · VID</text>
+  <rect x="764" y="86" width="150" height="62" rx="4" fill="#1c1c1c" stroke="#e8a13a"/>
+  <rect x="764" y="156" width="150" height="62" rx="4" fill="#1c1c1c" stroke="#282828"/>
+  <rect x="764" y="226" width="150" height="62" rx="4" fill="#1c1c1c" stroke="#282828"/>
+  <rect x="764" y="296" width="150" height="62" rx="4" fill="#1c1c1c" stroke="#282828"/>
+
+  <!-- curve panel -->
+  <rect x="313" y="387" width="612" height="96" fill="#0f0f0f" stroke="#232323"/>
+  <rect x="325" y="395" width="80" height="80" rx="4" fill="#141414" stroke="#2a2a2a"/>
+  <path d="M325 475 C 350 470, 362 420, 405 395" fill="none" stroke="#e8a13a" stroke-width="1.6"/>
+  <circle cx="325" cy="475" r="3" fill="#e8a13a"/>
+  <circle cx="365" cy="443" r="3" fill="#e8a13a"/>
+  <circle cx="405" cy="395" r="3" fill="#e8a13a"/>
+  <text x="418" y="410" fill="#8a8a8a" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Curves — master RGB and per channel</text>
+  <text x="418" y="428" fill="#4d4d4d" font-family="ui-monospace,Consolas,monospace" font-size="9.5">monotone cubic · click adds · right-click deletes</text>
+  <text x="418" y="446" fill="#4d4d4d" font-family="ui-monospace,Consolas,monospace" font-size="9.5">applies to EXR, PNG and video frames</text>
+
+  <!-- timeline -->
+  <rect x="313" y="483" width="612" height="32" fill="#0e0e0e" stroke="#232323"/>
+  <rect x="323" y="490" width="26" height="18" rx="3" fill="#e8a13a"/>
+  <text x="336" y="503" fill="#111" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="middle">&#9654;</text>
+  <text x="378" y="503" fill="#999" font-family="ui-monospace,Consolas,monospace" font-size="9.5" text-anchor="middle">47 / 120</text>
+  <rect x="412" y="498" width="420" height="2" rx="1" fill="#2e2e2e"/>
+  <rect x="412" y="497" width="150" height="4" rx="2" fill="#4a3a22"/>
+  <rect x="558" y="492" width="2" height="14" fill="#e8a13a"/>
+  <text x="884" y="503" fill="#666" font-family="ui-monospace,Consolas,monospace" font-size="9.5" text-anchor="middle">24 fps</text>
+
+  <!-- options bar -->
+  <rect x="313" y="515" width="612" height="30" fill="#131313" stroke="#232323"/>
+  <rect x="323" y="522" width="18" height="16" rx="3" fill="#e8a13a"/>
+  <rect x="344" y="522" width="18" height="16" rx="3" fill="#1e1e1e"/>
+  <rect x="365" y="522" width="18" height="16" rx="3" fill="#1e1e1e"/>
+  <rect x="386" y="522" width="18" height="16" rx="3" fill="#1e1e1e"/>
+  <rect x="407" y="522" width="18" height="16" rx="3" fill="#1e1e1e"/>
+  <rect x="437" y="522" width="66" height="16" rx="3" fill="#1c1c1c" stroke="#2b3d4a"/>
+  <text x="470" y="534" fill="#7fc4e8" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="middle">AgX ~</text>
+  <rect x="509" y="522" width="34" height="16" rx="3" fill="#1c1c1c" stroke="#2b3d4a"/>
+  <text x="526" y="534" fill="#7fc4e8" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="middle">1.2</text>
+  <rect x="549" y="522" width="34" height="16" rx="3" fill="#242424"/>
+  <text x="566" y="534" fill="#aaa" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="middle">CLIP</text>
+  <rect x="589" y="522" width="20" height="16" rx="3" fill="#e8a13a"/>
+  <rect x="625" y="522" width="38" height="16" rx="3" fill="#242424"/>
+  <text x="644" y="534" fill="#aaa" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="middle">100%</text>
+  <rect x="669" y="522" width="26" height="16" rx="3" fill="#242424"/>
+  <rect x="699" y="522" width="26" height="16" rx="3" fill="#242424"/>
+  <rect x="741" y="522" width="20" height="16" rx="3" fill="#242424"/>
+  <rect x="765" y="522" width="20" height="16" rx="3" fill="#242424"/>
+  <rect x="789" y="522" width="20" height="16" rx="3" fill="#2f4a2f"/>
+  <rect x="813" y="522" width="20" height="16" rx="3" fill="#242424"/>
+
+  <!-- brand bar -->
+  <rect x="313" y="545" width="612" height="20" fill="#101010" stroke="#232323"/>
+  <text x="325" y="559" fill="#e8a13a" font-family="Segoe Script,Brush Script MT,cursive" font-size="12">Max Sarlija</text>
+  <text x="404" y="559" fill="#6a6a6a" font-family="ui-monospace,Consolas,monospace" font-size="8.5">developer and designer of NukeViewer</text>
+  <text x="614" y="559" fill="#7fc4e8" font-family="ui-monospace,Consolas,monospace" font-size="8.5">GitHub &#8599;</text>
+  <text x="912" y="559" fill="#3f3f3f" font-family="ui-monospace,Consolas,monospace" font-size="8.5" text-anchor="end">NukeViewer 0.1.0-beta</text>
+
+  <!-- callouts -->
+  <text x="313" y="-4" fill="#666" font-family="ui-monospace,Consolas,monospace" font-size="9"/>
+  <line x1="300" y1="36" x2="313" y2="36" stroke="#3d3d3d"/>
+  <text x="296" y="39" fill="#5f5f5f" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="end">top bar</text>
+  <line x1="300" y1="222" x2="313" y2="222" stroke="#3d3d3d"/>
+  <text x="296" y="225" fill="#5f5f5f" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="end">stage</text>
+  <line x1="300" y1="435" x2="313" y2="435" stroke="#3d3d3d"/>
+  <text x="296" y="438" fill="#5f5f5f" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="end">curves</text>
+  <line x1="300" y1="499" x2="313" y2="499" stroke="#3d3d3d"/>
+  <text x="296" y="502" fill="#5f5f5f" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="end">timeline</text>
+  <line x1="300" y1="530" x2="313" y2="530" stroke="#3d3d3d"/>
+  <text x="296" y="533" fill="#5f5f5f" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="end">options</text>
+  <line x1="926" y1="222" x2="939" y2="222" stroke="#3d3d3d"/>
+  <text x="930" y="212" fill="#5f5f5f" font-family="ui-monospace,Consolas,monospace" font-size="9" text-anchor="end">gallery</text>
+</svg>
