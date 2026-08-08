@@ -17,8 +17,9 @@ Repository = "https://github.com/maxsarlijagit/ComfyUI-NukeViewer"
 "Bug Tracker" = "https://github.com/maxsarlijagit/ComfyUI-NukeViewer/issues"
 
 [tool.comfy]
-# Must match the publisher ID on registry.comfy.org. Verify it there before
-# running `comfy node publish` — a mismatch is rejected at upload.
-PublisherId = "maxsarlijagit"
+# The publisher ID on registry.comfy.org, which is not the GitHub handle:
+# the repository lives under maxsarlijagit, the registry publisher is
+# maxsarlija. A mismatch is rejected at upload.
+PublisherId = "maxsarlija"
 DisplayName = "NukeViewer"
 Icon = ""
