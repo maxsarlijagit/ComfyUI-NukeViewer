@@ -10,11 +10,6 @@ dist/
 .pytest_cache/
 .mypy_cache/
 
-# Personal / local, never published
-CLAUDE.local.md
-PUBLISHING.md
-.claude/
-
 # Editors and OS
 .vscode/
 .idea/
