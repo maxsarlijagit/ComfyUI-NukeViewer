@@ -2,7 +2,7 @@ import { app } from "../../scripts/app.js";
 import * as NVEXR from "./nv_exr.mjs";
 
 /* =================================================================
- * NukeViewer 0.2.0-beta for ComfyUI
+ * NukeViewer 0.2.1-beta for ComfyUI
  * -----------------------------------------------------------------
  * GLOBAL (always active)
  *   `          open / close
@@ -28,7 +28,7 @@ import * as NVEXR from "./nv_exr.mjs";
 
 // Single source for the release version: the console banner and the brand
 // bar both read it, and __init__.py carries the same string.
-const NV_VERSION = "0.2.0-beta";
+const NV_VERSION = "0.2.1-beta";
 
 // Authorship, shown in the brand bar at the bottom of the panel.
 const NV_AUTHOR = "Max Sarlija";

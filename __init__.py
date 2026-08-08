@@ -1,5 +1,5 @@
 """
-ComfyUI-NukeViewer 0.2.0-beta
+ComfyUI-NukeViewer 0.2.1-beta
 
 Nuke-style viewer: buffers, auto-preview, pins, channels, EXR with AOVs,
 and a persistent gallery.
@@ -12,7 +12,7 @@ shows up in the Add Node menu.
 # Single source of truth for the release version. The console banner in
 # web/nukeviewer.js repeats it verbatim; keep both in step. LS_KEY there is
 # a storage key, not a version string — never bump it alongside this.
-__version__ = "0.2.0-beta"
+__version__ = "0.2.1-beta"
 
 # Intentionally empty: see the module docstring. ComfyUI requires both
 # names to exist, but a UI-only extension has nothing to put in them.

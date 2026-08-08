@@ -1,10 +1,11 @@
 [project]
 name = "comfyui-nukeviewer"
 description = "Nuke-style image viewer for ComfyUI (beta): buffers, A/B compare, colour correction, video timeline, and EXR with full AOV support."
-version = "0.2.0"
+version = "0.2.1"
 license = { file = "LICENSE" }
 readme = "README.md"
 requires-python = ">=3.10"
+authors = [{ name = "Max Sarlija", email = "hello@maxsarlija.com" }]
 classifiers = ["Development Status :: 4 - Beta"]
 
 # Deliberately empty. Pillow is imported lazily for PNG metadata and the code
@@ -22,4 +23,6 @@ Repository = "https://github.com/maxsarlijagit/ComfyUI-NukeViewer"
 # maxsarlija. A mismatch is rejected at upload.
 PublisherId = "maxsarlija"
 DisplayName = "NukeViewer"
-Icon = ""
+# Any image URL. The GitHub avatar is what most published nodes use and it
+# needs no hosting of its own. Swap it for a real mark when there is one.
+Icon = "https://avatars.githubusercontent.com/u/203675616?v=4"

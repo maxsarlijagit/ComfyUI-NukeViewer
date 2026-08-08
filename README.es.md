@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![ComfyUI](https://img.shields.io/badge/ComfyUI-custom%20node-6E44FF)
-![Version](https://img.shields.io/badge/version-0.2.0--beta-orange)
+![Version](https://img.shields.io/badge/version-0.2.1--beta-orange)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![EXR](https://img.shields.io/badge/EXR-layers%20%26%20AOVs-e8a13a)
 ![Frontend](https://img.shields.io/badge/frontend-vanilla%20JS-f7df1e)
@@ -13,7 +13,7 @@
 > Esta es la traducción. El README principal del proyecto es
 > [el inglés](README.md); si algo diverge, ese manda.
 
-> **Beta 0.2.0.** Probado sobre ComfyUI 0.30.2 con `comfyui-frontend-package`
+> **Beta 0.2.1.** Probado sobre ComfyUI 0.30.2 con `comfyui-frontend-package`
 > 1.42.15. No hay piso mínimo declarado porque no está testeado más abajo.
 > Bugs y pedidos: [issues](https://github.com/maxsarlijagit/ComfyUI-NukeViewer/issues).
 
@@ -93,7 +93,7 @@ navegador. Los dos pasos hacen falta y son distintos — mirá
 Para confirmar que cargó, abrí la consola (F12):
 
 ```
-[NukeViewer 0.2.0-beta] ` toggle · V connect · X diff · Z 1:1 · ? help  [es]
+[NukeViewer 0.2.1-beta] ` toggle · V connect · X diff · Z 1:1 · ? help  [es]
 ```
 
 Y en el log de arranque de ComfyUI:
