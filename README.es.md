@@ -22,8 +22,6 @@ compará buffers con wipe o diferencia, medí píxeles, abrí EXR con todos sus
 AOVs, reproducí video con timeline, corregí color sobre datos float, y
 navegá una galería persistente de todo lo que generaste.
 
-![NukeViewer acoplado al lado de un grafo de ComfyUI](docs/img/hero.png)
-
 No registra ningún nodo. No aparece nada en el menú *Add Node*: es una
 extensión de interfaz, se maneja por teclado y por menú contextual.
 
@@ -163,10 +161,6 @@ El modo diferencia es el que más rinde en la práctica. Encadenás dos pasadas
 de edición y ves al instante cuánto te tocó el modelo las zonas que le
 pediste que dejara quietas.
 
-![Modo diferencia con la ganancia subida, el drift iluminado sobre negro](docs/img/difference.png)
-
-![Wipe a mitad de arrastre, con las dos etiquetas](docs/img/wipe.png)
-
 ---
 
 ## EXR
@@ -288,8 +282,6 @@ lo que se generó es peor que un hueco. Click derecho en `⊘` vuelve a chequear
 La galería dibuja hasta 150 tarjetas por vez, y se saltea la reconstrucción
 entera mientras el panel está cerrado.
 
-![La galería agrupada por día, con un favorito marcado](docs/img/gallery.png)
-
 ---
 
 ## La guía interactiva
@@ -306,8 +298,6 @@ nada, y el paso de curvas abre el panel de curvas para mostrarlo de verdad.
 
 Se abre sola **una vez**, la primera vez que abrís el panel — no al arrancar
 ComfyUI. Después queda en el botón.
-
-![La guía interactiva, con el spotlight sobre un control](docs/img/tour.png)
 
 ---
 
@@ -359,8 +349,6 @@ Sobre 8 bits la matemática es la misma y comparte la rampa y los colores de
 marca con el camino float, así que un plano que en EXR se lee "dos stops
 pasado" se lee igual en el PNG de al lado. Lo que no puede hacer es recuperar
 nada: un highlight ya aplastado a 255 no vuelve.
-
-![La barra de opciones con el selector de vista y el panel de curvas abierto](docs/img/colour.png)
 
 ### Curvas
 
@@ -446,8 +434,6 @@ Cualquier slot con más de un cuadro muestra una timeline sobre el borde
 inferior del stage: playhead arrastrable, contador de cuadro, fps editable,
 loop, y marcadores de entrada y salida. Da igual de dónde salgan los cuadros —
 un batch de IMAGE, un `.mp4`, un WebP animado: el transporte es el mismo.
-
-![Un slot de video con la fila de timeline y el rango marcado](docs/img/timeline.png)
 
 **Qué se reproduce**
 

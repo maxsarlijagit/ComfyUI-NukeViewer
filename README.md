@@ -20,8 +20,6 @@ compare buffers with wipe or difference, measure pixels, open EXR files with
 all their AOVs, play video with a real timeline, correct colour on float
 data, and browse a persistent gallery of everything you've generated.
 
-![NukeViewer docked beside a ComfyUI graph](docs/img/hero.png)
-
 It registers no nodes. Nothing appears in the *Add Node* menu: this is a UI
 extension, driven by the keyboard and the node context menu.
 
@@ -158,10 +156,6 @@ Difference mode is the one that earns its keep. Chain two image-edit passes
 and you see instantly how much the model touched the parts you asked it to
 leave alone.
 
-![Difference mode with the gain raised, drift lit up against black](docs/img/difference.png)
-
-![Wipe mid-drag, both sides labelled](docs/img/wipe.png)
-
 ---
 
 ## EXR
@@ -192,8 +186,6 @@ Cycles render with 117 channels resolves into about 41 navigable layers.
 
 The `R G B A` buttons dim to match the channels the current layer actually
 has: a depth pass has one, not four.
-
-![The layer picker open on a multi-AOV render](docs/img/exr-layers.png)
 
 ### Exposure and gamma
 
@@ -233,8 +225,6 @@ It reads from the composited canvas too — so in difference mode it gives you
 the exact numeric delta between buffers, not a visual impression. Colour
 correction does not change what it reports: it measures the file, not the
 view.
-
-![The probe readout over a gradient](docs/img/probe.png)
 
 ---
 
@@ -289,8 +279,6 @@ than a gap. Right-click `⊘` to check again.
 The gallery renders up to 150 cards at a time, and skips the rebuild
 entirely while the panel is closed.
 
-![The gallery, grouped by day, with a favourite starred](docs/img/gallery.png)
-
 ---
 
 ## The interactive guide
@@ -308,8 +296,6 @@ look at.
 
 It runs by itself **once**, the first time you open the panel — not when
 ComfyUI starts. After that it lives in the button.
-
-![The guided tour, spotlight on a control](docs/img/tour.png)
 
 ---
 
@@ -359,8 +345,6 @@ On 8-bit the maths is the same and shares its ramp and marker colours with
 the float path, so a shot that reads "two stops over" in EXR reads the same
 way in the PNG next to it. What it cannot do is recover anything: a highlight
 already flattened to 255 is gone.
-
-![The options bar with the view selector, and the curve panel open](docs/img/colour.png)
 
 ### Curves
 
@@ -416,8 +400,6 @@ tables and back: a `pow` per channel per pixel would be felt at 4K.
 Neither is persisted: they are probes, and finding one still on three days
 later reads as a broken viewer.
 
-![False colour over a render, exposure mapped to the fixed ramp](docs/img/falsecolour.png)
-
 **None of this is baked into the export.** `E` writes what you see, display
 transform included, because it is a visual reference PNG. Difference mode, on
 the other hand, runs on the already-corrected canvases: if you are measuring,
@@ -450,8 +432,6 @@ Any slot holding more than one frame gets a timeline across the bottom of the
 stage: draggable playhead, frame counter, editable fps, loop, and in/out
 markers. It makes no difference where the frames come from — an IMAGE batch,
 an `.mp4`, an animated WebP all drive the same transport.
-
-![A video slot with the timeline row, range marked](docs/img/timeline.png)
 
 **What plays**
 
@@ -526,8 +506,6 @@ Between them, when relevant, two more rows appear: the curve panel (folded
 away unless asked for) and the timeline (only when the slot has more than one
 frame). There is no left rail: it would be a third edge of chrome eating
 stage width to repeat controls that already have a home.
-
-![The panel floating over the graph, mid-resize from an edge](docs/img/floating.png)
 
 | Mode | How |
 |---|---|
