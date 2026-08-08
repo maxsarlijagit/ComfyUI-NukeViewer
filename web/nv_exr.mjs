@@ -383,9 +383,9 @@ export function toImageData(img, opts = {}) {
   const view = opts.view ?? "srgb";       // ver DISPLAY_VIEWS
   const sat = opts.sat ?? 1;
   const clip = opts.clip ?? "off";        // off | clip | false
-  // {r,g,b} de Uint8Array(256), o null. Se aplican al final, sobre valores
-  // ya display-referred, que es donde una curva se comporta como espera
-  // cualquiera que haya usado una: el punto medio es el gris medio.
+  // {r,g,b} of Uint8Array(256), or null. Applied last, to values that are
+  // already display-referred, which is where a curve behaves the way anyone
+  // who has used one expects: the middle of the graph is mid grey.
   const curve = opts.curve ?? null;
   const isolate = opts.isolate ?? null;   // 0..3 to show one channel as grey
   const checker = opts.checker ?? false;  // composite alpha over a checkerboard
@@ -484,8 +484,8 @@ export function toImageData(img, opts = {}) {
     }
 
     if (curve) {
-      // El índice se clampea acá y no antes: r/g/b pueden venir fuera de
-      // 0..1 desde una transformada que no clampea.
+      // The index is clamped here rather than earlier: r/g/b can arrive
+      // outside 0..1 from a transform that does not clamp.
       out[o] = curve.r[clamp255(r)];
       out[o + 1] = curve.g[clamp255(g)];
       out[o + 2] = curve.b[clamp255(b)];
@@ -503,7 +503,7 @@ export function toImageData(img, opts = {}) {
 }
 
 // =================================================================
-// La misma correccion, sobre 8 bits
+// The same correction, on 8-bit data
 // =================================================================
 /**
  * Applies saturation, curves and the clipping overlays to pixels that are

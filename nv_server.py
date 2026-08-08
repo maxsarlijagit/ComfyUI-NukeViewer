@@ -48,7 +48,7 @@ MAX_IMAGE_LIST = 800
 
 
 # ---------------------------------------------------------------
-# Ubicacion del store
+# Where the store lives
 # ---------------------------------------------------------------
 def _user_dir():
     """Best available place to keep the history file.
@@ -100,7 +100,7 @@ def _load_history():
                 _HISTORY_CACHE = data
                 return _HISTORY_CACHE
         except Exception:
-            print("[NukeViewer] historial corrupto, arrancando vacio")
+            print("[NukeViewer] history file is corrupt, starting empty")
     _HISTORY_CACHE = []
     return _HISTORY_CACHE
 
@@ -112,7 +112,7 @@ def _save_history(entries):
         with open(_history_path(), "w", encoding="utf-8") as f:
             json.dump(_HISTORY_CACHE, f, ensure_ascii=False)
     except Exception:
-        print("[NukeViewer] no se pudo escribir el historial")
+        print("[NukeViewer] could not write the history file")
         traceback.print_exc()
 
 
@@ -267,7 +267,7 @@ def register_routes():
     (tests, tooling) — there is nothing to attach to and that is fine.
     """
     if PromptServer is None or not hasattr(PromptServer, "instance"):
-        print("[NukeViewer] PromptServer no disponible, rutas omitidas")
+        print("[NukeViewer] PromptServer unavailable, routes skipped")
         return
 
     routes = PromptServer.instance.routes
@@ -357,4 +357,4 @@ def register_routes():
             {"entries": _both_dirs(IMAGE_EXT, MAX_IMAGE_LIST)}
         )
 
-    print("[NukeViewer] rutas registradas en /nukeviewer/*")
+    print("[NukeViewer] routes registered at /nukeviewer/*")

@@ -101,7 +101,7 @@ Para confirmar que cargó, abrí la consola (F12):
 Y en el log de arranque de ComfyUI:
 
 ```
-[NukeViewer] rutas registradas en /nukeviewer/*
+[NukeViewer] routes registered at /nukeviewer/*
 ```
 
 Si ves el primero pero no el segundo, el frontend anda y perdiste solo el
@@ -695,8 +695,8 @@ reiniciá ComfyUI por completo y hacé Ctrl+Shift+R. Una recarga normal sirve la
 copia cacheada.
 
 **El panel anda pero no hay historial ni metadata.** Cargó el frontend y no el
-backend. Buscá `[NukeViewer] rutas registradas en /nukeviewer/*` en el log de
-arranque; si en cambio dice `backend no disponible`, el mensaje que sigue es el
+backend. Buscá `[NukeViewer] routes registered at /nukeviewer/*` en el log de
+arranque; si en cambio dice `backend unavailable`, el mensaje que sigue es el
 motivo. El viewer funciona igual: esa falla es deliberadamente no fatal.
 
 **Los atajos no responden.** El handler ignora todo mientras haya un campo de

@@ -99,7 +99,7 @@ To confirm it loaded, open the console (F12):
 And in ComfyUI's startup log:
 
 ```
-[NukeViewer] rutas registradas en /nukeviewer/*
+[NukeViewer] routes registered at /nukeviewer/*
 ```
 
 If you see the first but not the second, the frontend is fine and you have
@@ -699,8 +699,8 @@ reload serves the cached copy.
 
 **The panel works but there is no history or PNG metadata.** The frontend
 loaded and the backend didn't. Look for
-`[NukeViewer] rutas registradas en /nukeviewer/*` in ComfyUI's startup log;
-if it says `backend no disponible` instead, the message after it is the
+`[NukeViewer] routes registered at /nukeviewer/*` in ComfyUI's startup log;
+if it says `backend unavailable` instead, the message after it is the
 reason. The viewer keeps working either way — that failure is deliberately
 non-fatal.
 

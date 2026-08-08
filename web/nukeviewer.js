@@ -2,28 +2,28 @@ import { app } from "../../scripts/app.js";
 import * as NVEXR from "./nv_exr.mjs";
 
 /* =================================================================
- * NukeViewer 0.2.0-beta para ComfyUI
+ * NukeViewer 0.2.0-beta for ComfyUI
  * -----------------------------------------------------------------
- * GLOBAL (funcionan siempre)
- *   `          abrir / cerrar
- *   V          conectar viewer al nodo seleccionado
- *   Shift+V    desconectar todos los auto-preview
+ * GLOBAL (always active)
+ *   `          open / close
+ *   V          connect the viewer to the selected node
+ *   Shift+V    disconnect every injected auto-preview
  *
- * SOLO CON EL VIEWER ABIERTO
- *   0 o M      MAIN — ultimo generado
- *   1-9        buffer (asigna si hay nodo seleccionado)
+ * ONLY WITH THE VIEWER OPEN
+ *   0 or M     MAIN — most recent generation
+ *   1-9        buffer (binds the selected node, if there is one)
  *   P          pin
- *   W          wipe (toggle)   ·  Shift+W  momentaneo
- *   X          modo diferencia (A menos B)
- *   [ ]        ganancia de diferencia / opacidad del blend
- *   O          ciclar blend: over · add · multiply · screen
- *   Z zoom 1:1 · F fit · Y guias · H espejar · U curvas
- *   Tab        intercambiar A/B   ·  Shift+B  fijar el lado B
- *   R Shift+G B A   canal   ·   C  color
- *   <- ->      cuadro anterior / siguiente   ·  Shift  salta de a 10
- *   Espacio K  reproducir / pausa   ·  Inicio Fin  extremos del rango
- *   Shift+I O  marcar entrada / salida
- *   I info · E export · N al grafo · G galeria · D modo · ? ayuda · Esc
+ *   W          wipe (toggle)   ·  Shift+W  momentary
+ *   X          difference mode (A minus B)
+ *   [ ]        difference gain / blend opacity
+ *   O          cycle blend: over · add · multiply · screen
+ *   Z 1:1 zoom · F fit · Y guides · H mirror · U curves
+ *   Tab        swap A/B   ·  Shift+B  lock the B side
+ *   R Shift+G B A   channel   ·   C  colour
+ *   <- ->      previous / next frame   ·  Shift  jumps ten
+ *   Space K    play / pause   ·  Home End  ends of the range
+ *   Shift+I O  set the in / out point
+ *   I info · E export · N to graph · G gallery · D mode · ? help · Esc
  * ================================================================= */
 
 // Single source for the release version: the console banner and the brand
@@ -258,7 +258,7 @@ const STRINGS = {
     clipZebra: "Recorte: rojo sobre 1.0, azul bajo 0.0",
     clipFalse: "Falso color — la escala está en la ayuda (?)",
     gammaRawOnly: "La gamma sólo aplica con la vista raw",
-    // al grafo
+    // to the graph
     tGraph: "Llevar al grafo como LoadImage (N)",
     graphSent: (n) => `LoadImage agregado: ${n}`,
     graphNoExr: "LoadImage no lee EXR — exportá un PNG primero (E)",
@@ -627,7 +627,7 @@ function detectLang() {
 
 let LANG = detectLang();
 
-/** Traduce. Si la entrada es funcion, la aplica con los argumentos. */
+/** Looks a string up. If the entry is a function, applies it to the args. */
 function T(key, ...args) {
   const dict = STRINGS[LANG] || STRINGS.en;
   const v = dict[key] !== undefined ? dict[key] : STRINGS.en[key];
@@ -709,7 +709,7 @@ const state = {
   // entry stays in the history, because the file may come back.
   hideBroken: true,
   hover: false,             // puntero sobre el viewer — habilita Espacio
-  // vista — persiste entre buffers
+  // view — survives a buffer change
   zoom: 1,
   panX: 0,
   panY: 0,
@@ -720,8 +720,8 @@ const state = {
   exposure: 0,              // stops, solo aplica a float
   gammaView: 2.2,           // sólo se usa con view: "raw"
   exrChecker: true,         // componer alpha sobre damero
-  // Correccion de color. Vive en el camino float y sólo ahí: sobre un PNG
-  // o un cuadro de video ya no queda rango que corregir.
+  // Colour correction. Saturation, curves and clipping work on any
+  // source; the display transform only means anything on float.
   view: "srgb",             // srgb | rec709 | filmic | agx | raw
   sat: 1,
   clip: "off",              // off | clip | false
@@ -794,7 +794,7 @@ function nodeImages(id) {
 }
 
 // =================================================================
-// Persistencia
+// Persistence
 // =================================================================
 function saveLocal() {
   try {
@@ -926,7 +926,7 @@ async function clearHistory() {
 }
 
 // =================================================================
-// Historial
+// History
 // =================================================================
 function pushHistory(nodeId, images) {
   for (const img of images) {
@@ -1503,7 +1503,7 @@ function nodeVideoOutput(nodeId) {
 }
 
 // =================================================================
-// Resolucion de slots
+// Slot resolution
 // =================================================================
 /** Label for an EXR slot, covering the loading and failure states. */
 function exrSlotLabel(entry, rec) {
@@ -2385,7 +2385,7 @@ function buildHelp(u) {
   u.help.appendChild(foot);
 }
 
-/** Reescribe todos los textos de la interfaz al idioma actual. */
+/** Rewrites every interface string into the current language. */
 function relabelUI() {
   for (const u of [mainUI, ui]) {
     if (!u || !u.btnLang) continue;
@@ -2495,7 +2495,7 @@ function relabelChannels() {
 }
 
 // =================================================================
-// Tour guiado
+// Guided tour
 // =================================================================
 /**
  * A spotlight walkthrough of the panel: it points at the real controls
@@ -2711,7 +2711,7 @@ function toast(msg) {
 }
 
 // =================================================================
-// Menu contextual de galeria
+// Gallery context menu
 // =================================================================
 function showCtx(x, y, items) {
   const c = ui.ctx;
@@ -2990,7 +2990,7 @@ function attachGrip(u) {
 }
 
 // =================================================================
-// Comparacion: wipe / diff / blend
+// Comparison: wipe / difference / blend
 // =================================================================
 /**
  * Which slot is the B side of every comparison.
@@ -3193,7 +3193,7 @@ function adjustGain(d) {
 }
 
 // =================================================================
-// Curvas
+// Curves
 // =================================================================
 /**
  * Builds a 256-entry lookup from control points, with monotone cubic
@@ -3423,7 +3423,7 @@ function onCurveChange() {
 }
 
 // =================================================================
-// Canales
+// Channels
 // =================================================================
 function setChannel(ch) {
   state.channel = ch;
@@ -3436,7 +3436,7 @@ function setChannel(ch) {
 }
 
 // =================================================================
-// Compositor — canvas cuando hace falta
+// Compositor — canvas when it is needed
 // =================================================================
 const loadCache = new Map();
 
@@ -3519,7 +3519,7 @@ async function composite() {
   ctx.clearRect(0, 0, W, H);
   ctx.drawImage(iA, 0, 0, W, H);
 
-  // blend con el buffer anterior
+  // blend against the previous buffer
   if (state.blend !== "over" && bSlot() !== state.current) {
     const b = resolveSlot(bSlot());
     const iB = await slotSource(b);
@@ -3564,9 +3564,9 @@ async function composite() {
     }
   }
 
-  // post: ganancia de diferencia + aislado de canal + correccion de color.
-  // Un EXR ya viene corregido desde paintExr, sobre el float real, asi que
-  // repetirlo aca lo aplicaria dos veces.
+  // post pass: difference gain + channel isolation + colour correction.
+  // An EXR arrives already corrected from paintExr, on the real float,
+  // so repeating it here would apply everything twice.
   const eightBit = !a.exrEntry;
   const needGain = state.blend === "difference" && state.gain !== 1;
   const needIso = state.channel !== "rgb" && eightBit;
@@ -3620,7 +3620,7 @@ async function composite() {
 }
 
 // =================================================================
-// Sonda de pixel
+// Pixel probe
 // =================================================================
 const probeCv = document.createElement("canvas");
 let probeSrc = null;
@@ -4006,7 +4006,7 @@ async function exportCompare() {
   // element, not in a canvas we own. Pause and the frozen frame exports.
   if (isLivePlayback()) return toast(T("vidPlaying"));
 
-  // si hay canvas compuesto, exportar tal cual se ve
+  // when a composited canvas exists, export exactly what is on screen
   if (needsCanvas(a) && ui.cv.style.display !== "none") {
     return downloadCanvas(ui.cv, "nukeviewer_view");
   }
@@ -4307,7 +4307,7 @@ function renderGallery() {
   }
 }
 
-/** Manda una entrada de galeria a un slot fijo, como pin nombrado. */
+/** Sends a gallery entry to a fixed slot, as a named pin. */
 function pinFromEntry(e, slotHint) {
   const id = PIN_SLOT_BASE + ++pinSeq;
   const label = `${e.nodeTitle} · ${e.filename}`;
@@ -4412,7 +4412,7 @@ function renderVideo(a) {
   } else {
     mountVideo(null);
     if (rec.frame < 0) {
-      // El primer frame todavia se esta decodificando.
+      // The first frame is still being decoded.
       ui.cv.style.display = "none";
       ui.empty.textContent = T("vidLoading");
     } else {
@@ -4542,7 +4542,7 @@ function render() {
 }
 
 // =================================================================
-// Vista — el zoom NO se resetea al cambiar de buffer
+// View — zoom is deliberately NOT reset when the buffer changes
 // =================================================================
 /** Pixel dimensions of whatever is on the stage — image, EXR or video. */
 function stageDims() {
@@ -4603,7 +4603,7 @@ function selectSlot(n) {
 }
 
 // =================================================================
-// Playback y timeline
+// Playback and timeline
 // =================================================================
 /**
  * Frame count and playhead for the current slot, whatever is feeding it.
@@ -4983,7 +4983,7 @@ function attachMouse(u) {
 
   attachDrop(u);
 
-  // zoom hacia el cursor
+  // zoom towards the cursor
   u.stage.addEventListener("wheel", (e) => {
     e.preventDefault();
     const r = u.stage.getBoundingClientRect();
@@ -5079,7 +5079,7 @@ async function importFiles(files) {
 }
 
 // =================================================================
-// Teclado
+// Keyboard
 // =================================================================
 /**
  * Whether the keystroke belongs to a text field. Checked first in the key
@@ -5106,7 +5106,7 @@ function onKeyDown(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
 
-  // ---- globales
+  // ---- global keys
   // Match e.code as well as e.key: on ES/LATAM layouts the grave accent is a
   // dead key and never arrives as "`". e.code reports the physical top-left
   // key regardless of layout.
@@ -5120,7 +5120,7 @@ function onKeyDown(e) {
     return;
   }
 
-  // ---- de acá para abajo, solo con el viewer abierto
+  // ---- from here down, only with the viewer open
   if (!state.visible) return;
 
   // The tour owns the keyboard while it is up: the keys it needs are keys
@@ -5235,7 +5235,7 @@ function attachKeys(doc) {
 }
 
 // =================================================================
-// Registro
+// Registration
 // =================================================================
 app.registerExtension({
   name: "maxsarlija.NukeViewer",
@@ -5305,7 +5305,7 @@ app.registerExtension({
     // viewer straight away instead of landing on a bare graph.
     try {
       if (new URLSearchParams(location.search).has("nukeviewer")) show();
-    } catch (e) { /* URL rara, no pasa nada */ }
+    } catch (e) { /* odd URL, nothing to do */ }
     console.log(
       `[NukeViewer ${NV_VERSION}] \` toggle · V connect · X diff · Z 1:1 · ? help  [${LANG}]`
     );

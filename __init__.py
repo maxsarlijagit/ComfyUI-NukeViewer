@@ -32,8 +32,8 @@ WEB_DIRECTORY = "./web"
 try:
     from .nv_server import register_routes
     register_routes()
-except Exception as e:  # no romper ComfyUI si algo falla
-    print(f"[NukeViewer] backend no disponible: {e}")
+except Exception as e:  # never take ComfyUI down with us
+    print(f"[NukeViewer] backend unavailable: {e}")
 
 __all__ = [
     "__version__",
