@@ -1,0 +1,33 @@
+# Publishes to registry.comfy.org.
+#
+# The token lives in the repository secrets and is never handled locally,
+# which is the main reason to publish from here rather than with comfy-cli:
+# the alternative installs a CLI and its dependency tree into whichever
+# Python environment is nearest, and the nearest one here runs ComfyUI.
+#
+# Fires on a version change in pyproject.toml, because that is the only
+# thing the registry cares about — a docs commit should not cut a release.
+# workflow_dispatch is there for the first publish and for retries.
+name: Publish to Comfy Registry
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - pyproject.toml
+
+jobs:
+  publish:
+    name: Publish custom node
+    runs-on: ubuntu-latest
+    # Keeps forks from publishing to the upstream publisher account.
+    if: ${{ github.repository_owner == 'maxsarlijagit' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish to the registry
+        uses: Comfy-Org/publish-node-action@v1
+        with:
+          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
